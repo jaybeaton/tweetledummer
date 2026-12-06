@@ -535,8 +535,8 @@ class TweetledummerBluesky {
                 {$post['text']}
                 {$is_video}
                 {$embed}
-                {$quoted}
                 {$images}
+                {$quoted}
             </div>
             <div class="tweetledummer-post__footer">
                 <div class="tweetledummer-post__stats">
