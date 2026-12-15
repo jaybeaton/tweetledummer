@@ -285,8 +285,9 @@ class TweetledummerBluesky {
             'quoted' => [],
             'reply_to' => [],
         ];
-        $embed = $post->embed ?? $post->embeds[0] ?? NULL;
-        $embed_type = $post->embed->{'$type'} ?? $post->embeds[0]->{'$type'} ?? NULL;
+        $quoted = $post->embed ?? $post->embeds[0] ?? NULL;
+        $embed = $post->embed->media ?? $post->embed ?? $post->embeds[0] ?? NULL;
+        $embed_type = $post->embed->media->{'$type'} ?? $post->embed->{'$type'} ?? $post->embeds[0]->{'$type'} ?? NULL;
 //        \Kint::dump('getPostData', $post, $is_reply);
         $media = $post->record->embed->external ?? $post->record->embed->media->external ?? $post->embeds[0]->external ?? NULL;
         if (!empty($media->uri)) {
@@ -340,15 +341,15 @@ class TweetledummerBluesky {
             $created_at = $item->reason->indexedAt;
         }
         if (!$is_reply) {
-            if (!empty($embed->record->cid)) {
-                $data['quoted_record'] = $embed->record;
+            if (!empty($quoted->record->cid)) {
+                $data['quoted_record'] = $quoted->record;
                 //$post->embed->record->value->{'$type'} = 'app.bsky.feed.post';
-                $data['quoted'] = $this->getPostData($embed->record, TRUE);
+                $data['quoted'] = $this->getPostData($quoted->record, TRUE);
             }
-            elseif (!empty($embed->record->record->cid)) {
-                $data['quoted_record'] = $embed->record->record;
-                //$embed->record->value->{'$type'} = 'app.bsky.feed.post';
-                $data['quoted'] = $this->getPostData($embed->record->record, TRUE);
+            elseif (!empty($quoted->record->record->cid)) {
+                $data['quoted_record'] = $quoted->record->record;
+                //$quoted->record->value->{'$type'} = 'app.bsky.feed.post';
+                $data['quoted'] = $this->getPostData($quoted->record->record, TRUE);
             } elseif (!empty($item->reply->parent)) {
                 $data['reply_to'] = $this->getPostData($item->reply->parent, TRUE);
             }
