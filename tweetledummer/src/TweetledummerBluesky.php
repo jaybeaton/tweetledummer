@@ -305,12 +305,15 @@ class TweetledummerBluesky {
               $data['embed']['thumb'] = $media->thumb;
             }
         }
-        $images = $post->record->embed->images ?? $post->record->embed->media->images ?? $post->embeds[0]->images ?? $post->embeds[0]->media->images ?? NULL;
+        $images = $post->record->embed->images ?? $post->record->embed->media->images ?? $post->embeds[0]->images ?? $post->embeds[0]->media->images ?? $post->embed->items ?? NULL;
         if ($images) {
 //            \Kint::dump($post->record->embed->images);
             foreach ($images as $image) {
                 if (!empty($image->thumb)) {
                     $url = $image->thumb;
+                }
+                if (!empty($image->thumbnail)) {
+                    $url = $image->thumbnail;
                 }
                 else {
                     $mime_type = explode('/', $image->image->mimeType)[1] ?? '';
