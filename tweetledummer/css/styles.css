@@ -232,6 +232,14 @@ body.bulk .main {
   font-size: 18px;
   width: 100%;
 }
+span.tweetledummer-post__thread-info {
+  font-size: 15px;
+  background-color: #eee;
+  padding: 2px 5px;
+  margin-left: 6px;
+  border-radius: 5px;
+  color: rgb(66, 87, 108);
+}
 .quoted .tweetledummer-post__footer {
   display: none;
 }

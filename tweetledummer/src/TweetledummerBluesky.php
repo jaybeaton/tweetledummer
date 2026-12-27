@@ -284,6 +284,10 @@ class TweetledummerBluesky {
             'repost' => [],
             'quoted' => [],
             'reply_to' => [],
+            'thread' => [
+              'item' => $item->opThreadPostIndex ?? NULL,
+              'total' => $item->opThreadPostCount ?? NULL,
+            ],
         ];
         $quoted = $post->embed ?? $post->embeds[0] ?? NULL;
         $embed = $post->embed->media ?? $post->embed ?? $post->embeds[0] ?? NULL;
@@ -517,6 +521,10 @@ class TweetledummerBluesky {
         $age = $this->timeSince($post['timestamp'], 1);
         $read_author_link = './#' . htmlentities($post['author_handle']);
 
+        $thread_info = '';
+        if (!empty($post['thread']['total'])) {
+          $thread_info = "<span class=\"tweetledummer-post__thread-info\">{$post['thread']['item']}/{$post['thread']['total']}</span>";
+        }
         return <<<EOT
 <div class="tweetledummer-post-wrapper {$class}">
     {$reposted_by}
@@ -532,11 +540,11 @@ class TweetledummerBluesky {
                     <a class="tweetledummer-post__author-image" href="{$post['author_url']}"><img src="{$post['author_avatar']}"></a>
                     <span class="tweetledummer-post__author-name"><a href="{$post['author_url']}">{$post['author_display_name']}</a></span>
                     <span class="tweetledummer-post__author-handle"><a href="{$post['author_url']}">@{$post['author_handle']}</a></span>
-                    <span class="tweetledummer-post__age" title="{$post['created']}"> - {$age}</span>
+                    <span class="tweetledummer-post__age" data-timestamp="{$post['timestamp']}" title="{$post['created']}"> - {$age}</span>
                 </div>
             </div>
             <div class="tweetledummer-post__body">
-                {$post['text']}
+                {$post['text']}{$thread_info}
                 {$is_video}
                 {$embed}
                 {$images}
