@@ -316,7 +316,7 @@ class TweetledummerBluesky {
                 if (!empty($image->thumb)) {
                     $url = $image->thumb;
                 }
-                if (!empty($image->thumbnail)) {
+                elseif (!empty($image->thumbnail)) {
                     $url = $image->thumbnail;
                 }
                 else {
