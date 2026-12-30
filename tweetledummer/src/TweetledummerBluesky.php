@@ -310,10 +310,27 @@ class TweetledummerBluesky {
             ],
         ];
         $quoted = $post->embed ?? $post->embeds[0] ?? NULL;
-        $embed = $post->embed->media ?? $post->embed ?? $post->embeds[0] ?? NULL;
-        $embed_type = $post->embed->media->{'$type'} ?? $post->embed->{'$type'} ?? $post->embeds[0]->{'$type'} ?? NULL;
-//        \Kint::dump('getPostData', $post, $is_reply);
+        $embed = NULL;
+        $embed_type = NULL;
+        if (!empty($post->embed->media)) {
+          $embed = $post->embed->media;
+          $embed_type = $post->embed->media->{'$type'};
+        }
+        elseif (!empty($post->embed)) {
+          $embed = $post->embed;
+          $embed_type = $post->embed->{'$type'};
+        }
+        elseif (!empty($post->embeds[0]->media)) {
+          $embed = $post->embeds[0]->media;
+          $embed_type = $post->embeds[0]->media->{'$type'};
+        }
+        elseif (!empty($post->embeds[0])) {
+          $embed = $post->embeds[0];
+          $embed_type = $post->embeds[0]->{'$type'};
+        }
         $media = $post->record->embed->external ?? $post->record->embed->media->external ?? $post->embeds[0]->external ?? NULL;
+//        \Kint::dump('getPostData', $post, $is_reply, $media, $embed, $embed_type);
+
         if (!empty($media->uri)) {
             $data['embed'] = [
                 'uri' => $media->uri,
