@@ -122,7 +122,7 @@ class TweetledummerBluesky {
         return $this->blueskyApi->request('GET', 'app.bsky.actor.getProfile', $args);
     }
 
-    public function getPosts($args = []) {
+    public function getPosts($args = [], $stats_only = FALSE) {
 
       if (!$this->blueskyIsAuthed) {
         $this->getBlueskyAuth();
@@ -141,13 +141,22 @@ class TweetledummerBluesky {
 
       $posts = [];
       foreach ($result->posts as $item) {
-        $data = $this->getPostData($item);
-        $data['full'] = $item;
+        if ($stats_only) {
+          $data = $this->getPostStats($item);
+        }
+        else {
+          $data = $this->getPostData($item);
+          $data['full'] = $item;
+        }
         $posts[] = $data;
       } // Lop thru posts.
 
       return $posts;
 
+    }
+
+    public function getStats($args = []) {
+      return $this->getPosts($args, TRUE);
     }
 
     public function getThread($args = []) {
@@ -236,6 +245,17 @@ class TweetledummerBluesky {
 
         return $posts;
 
+    }
+
+    public function getPostStats($item) {
+      $post = (!empty($item->post)) ? $item->post : $item;
+      return [
+        'uri' => $post->uri,
+        'repost_count' => $post->repostCount ?? 0,
+        'like_count' => $post->likeCount ?? 0,
+        'reply_count' => $post->replyCount ?? 0,
+        'quote_count' => $post->quoteCount ?? 0,
+      ];
     }
 
     public function getPostData($item, $is_reply = FALSE) {
@@ -407,8 +427,7 @@ class TweetledummerBluesky {
     }
 
     public function showPost($post, $class = '', $author = NULL, $body = NUll, $stats = NULL) {
-        // Re-retrieve the post now, before displaying to update stats.
-        $now = $this->getPosts(['uris' => $post['uri']]);
+
         foreach (['author_display_name', 'author_handle', 'text'] as $key) {
             $post[$key] = htmlentities($post[$key] ?? '');
         }
@@ -416,6 +435,11 @@ class TweetledummerBluesky {
             $post['author_avatar'] = 'images/circle-user-regular.svg';
         }
         $post['text'] = nl2br($post['text']);
+
+        if (!$class) {
+          // Re-retrieve top-level post stats now, before displaying.
+          $now = $this->getStats(['uris' => $post['uri']]);
+        }
         foreach (['like', 'repost', 'reply'] as $type) {
             $post[$type . '_count'] = max($now[0][$type . '_count'] ?? 0, $post[$type . '_count'] ?? 0);
             if ($post[$type . '_count'] > 1000) {
@@ -426,6 +450,7 @@ class TweetledummerBluesky {
                 . '<div>' . $post[$type . '_count'] . '</div>'
                 . '</div>';
         }
+
         $is_video = '';
         $images = '';
         if (!empty($post['video'])) {
