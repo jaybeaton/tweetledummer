@@ -47,7 +47,7 @@ if (!empty($profile->avatar)) {
                 <span id="current-view"></span>
             </div>
             <div>
-                <span id="unread-count">0</span>
+                <span id="unread-count">&nbsp&udarr;&nbsp;</span>
             </div>
         </div>
         <div class="tweetledum-controls" style="display: none;">

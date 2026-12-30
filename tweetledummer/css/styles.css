@@ -61,25 +61,36 @@ body {
   padding-bottom: 20px;
   position: relative;
 }
-body.read #unread-count {
+.info-bar__items div span {
+  display: inline-block;
   color: #666;
   background-color: #ddd;
-  font-weight: bold;
-  border: 1px solid;
+  border: 1px solid #666;
   border-radius: 5px;
-  padding: 2px 5px;
+  padding: 0 5px;
+}
+#current-view {
+}
+body.read #unread-count {
 }
 body.read #unread-count.loading {
-  background-color: #212529;
+  /*background-color: #212529;*/
+  background-color: #007bff;
   color: #ddd;
-}
-
-#current-view {
-  /*color: #666;*/
-  background-color: #ddd;
-  border: 1px solid;
+  border: 2px solid #666;
   border-radius: 5px;
-  padding: 2px 5px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 .main {
   float: left;
