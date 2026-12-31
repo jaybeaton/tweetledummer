@@ -1,27 +1,28 @@
-window.onpageshow = function(event) {
-    if (event.persisted) {
-        window.location.reload();
-    }
+window.onpageshow = function (event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
 };
 
 (function ($) {
 
   let $checkboxes = $('#bulk-mark-read .checkbox input');
 
-  $('#bulk-toggle').change(function(e) {
+  $('#bulk-toggle').change(function (e) {
     $items = $('.bulk-mark-read .item');
     $('label[for="bulk-toggle"] span').toggle();
     if (this.checked) {
       $checkboxes.prop('checked', true);
       $items.addClass('selected');
-    } else {
+    }
+    else {
       $checkboxes.prop('checked', false);
       $items.removeClass('selected');
     }
     count_selected();
   });
 
-  $checkboxes.change(function() {
+  $checkboxes.change(function () {
     let $item = $(this).parents('div.item');
     if (this.checked) {
       $item.addClass('selected');
@@ -32,11 +33,11 @@ window.onpageshow = function(event) {
     count_selected();
   });
 
-  let count_selected = function() {
+  let count_selected = function () {
     let count = 0;
     let num = 0;
     let $checkboxes = $('#bulk-mark-read .checkbox input:checked');
-    $checkboxes.each(function(e) {
+    $checkboxes.each(function (e) {
       $(this).parents('div.item').addClass('selected');
       num = parseInt($(this).attr('data-count'));
       if (num) {

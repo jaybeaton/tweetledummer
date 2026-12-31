@@ -1,6 +1,6 @@
 let twtldDebug = false;
 let twtldUsername = '';
-let twtldListname= '';
+let twtldListname = '';
 const SCROLL_OFFSET = 55;
 
 (function ($) {
@@ -79,7 +79,8 @@ const SCROLL_OFFSET = 55;
     if (twtldUsername) {
       url += '&author=' + encodeURI(twtldUsername);
       $('#current-view').text('@' + twtldUsername);
-      // $('#current-view').text('@' + twtldUsername.replace('.bsky.social', ''));
+      // $('#current-view').text('@' + twtldUsername.replace('.bsky.social',
+      // ''));
     }
     else if (twtldListname) {
       url += '&list=' + encodeURI(twtldListname);
@@ -144,11 +145,11 @@ const SCROLL_OFFSET = 55;
       $('.tweetledum-tweet.tweetledum-new').click(function () {
         $('.active').removeClass('active');
         markActive($(this));
-      }).each( function () {
+      }).each(function () {
         // Process videos.
         $(this).find('video.video-new').each(function () {
           let video = this;
-          $(video).parent('.tweetledummer-post__video__wrapper').click( function () {
+          $(video).parent('.tweetledummer-post__video__wrapper').click(function () {
             $(video).attr('autoplay', '');
             let hls = new Hls();
             hls.loadSource(video.src);
@@ -159,7 +160,7 @@ const SCROLL_OFFSET = 55;
           $(video).removeClass('video-new');
         });
       })
-      .removeClass('tweetledum-new');
+          .removeClass('tweetledum-new');
 
       if (totalTweets > numToKeep) {
         let n = 0;
@@ -196,10 +197,10 @@ const SCROLL_OFFSET = 55;
     let blockquotes = $(tweet).find('blockquote');
     if (blockquotes.length > 0) {
       // Tweet embed wasn't loaded.
-      blockquotes.each( function() {
+      blockquotes.each(function () {
         console.log('Reloading embed.');
         let blockquote = $(this);
-        $.each(this.attributes,function(i,a) {
+        $.each(this.attributes, function (i, a) {
           if (a.name.indexOf('data-twitter-extracted') === 0) {
             blockquote.removeAttr(a.name);
             scan(document);
@@ -433,7 +434,7 @@ const SCROLL_OFFSET = 55;
     // 1. Works on most browsers.
     // 2. Works on IE10/11 and Surface.
     return 'ontouchstart' in window
-    || navigator.maxTouchPoints;
+        || navigator.maxTouchPoints;
   };
 
   if (isTouchDevice()) {
@@ -444,7 +445,7 @@ const SCROLL_OFFSET = 55;
     closeIframeView();
   });
 
-  document.addEventListener("visibilitychange", function() {
+  document.addEventListener("visibilitychange", function () {
     if (!document.hidden) {
       checkLoadMore();
       setUnreadCount(0);

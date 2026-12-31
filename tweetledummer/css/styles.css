@@ -69,10 +69,13 @@ body {
   border-radius: 5px;
   padding: 0 5px;
 }
+
 #current-view {
 }
+
 body.read #unread-count {
 }
+
 body.read #unread-count.loading {
   /*background-color: #212529;*/
   background-color: #007bff;
