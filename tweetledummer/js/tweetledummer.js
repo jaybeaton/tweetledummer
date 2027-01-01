@@ -397,6 +397,16 @@ const SCROLL_OFFSET = 55;
   let closeIframeView = function () {
     $('.view-container').hide();
     iframeViewer.contentWindow.location.replace('about:blank');
+    restorePageFocus();
+  }
+
+  // While the iframe has focus, its (cross-origin) page gets all key presses,
+  // so take focus back to make our keyboard shortcuts work again.
+  let restorePageFocus = function () {
+    if (document.activeElement === iframeViewer) {
+      iframeViewer.blur();
+      window.focus();
+    }
   }
 
   let scrollToElement = function (element) {
@@ -444,6 +454,8 @@ const SCROLL_OFFSET = 55;
   $('button#close-frame').click(function () {
     closeIframeView();
   });
+
+  $(iframeViewer).on('mouseleave', restorePageFocus);
 
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) {
