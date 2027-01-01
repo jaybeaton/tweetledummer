@@ -737,18 +737,27 @@ div.count-label {
 }
 .view {
   position: fixed;
+  z-index: 10; /* Above feed items, below .info-bar. */
   top: 65px;
-  left: 705px;
-  width: 790px;
-  height: 900px;
+  bottom: 10px;
+  /* Sit beside .main, sliding left over it once at minimum width. */
+  left: max(15px, min(705px, calc(100% - 666px)));
+  /* Fill the space right of .main (705px left + 10px right gap). */
+  width: clamp(656px, calc(100% - 715px), 790px);
+  /* Don't block clicks on .main while the viewer is closed. */
+  pointer-events: none;
 }
 .view-container {
   border: 3px solid #990000;
   border-radius: 12px;
+  box-sizing: border-box;
   height: 100%;
+  background-color: #fff;
+  pointer-events: auto;
   display: none;
 }
 .view-container #view-window {
+  display: block;
   border: none;
   border-radius: 12px;
 }
