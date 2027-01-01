@@ -380,8 +380,8 @@ const SCROLL_OFFSET = 55;
       $('.view-container').show();
       iframeViewer.contentWindow.location.replace(url);
     }
-    else if ((metaKey && keyCode === 222) || keyCode === 32) {
-      // Pressing meta-"'" (or space) will open post in iframe.
+    else if ((metaKey && keyCode === 222) || keyCode === 13) {
+      // Pressing meta-"'" (or enter) will open post in iframe.
       event.preventDefault();
       let url = activeItem.attr('data-tweet');
       $('.view-container').show();
