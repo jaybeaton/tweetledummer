@@ -232,7 +232,7 @@ body.bulk .main {
   transition: none;
 }
 .tweetledum-tweet.active > .tweetledummer-post-wrapper,
-.tweetledum-tweet:hover > .tweetledummer-post-wrapper {
+.tweetledum-tweet > .tweetledummer-post-wrapper:hover {
   border: 3px solid #990000;
 }
 .quoted .tweetledummer-post {
@@ -737,7 +737,7 @@ div.count-label {
 }
 .view {
   position: fixed;
-  z-index: 10; /* Above feed items, below .info-bar. */
+  z-index: 10;
   top: 65px;
   bottom: 10px;
   /* Sit beside .main, sliding left over it once at minimum width. */

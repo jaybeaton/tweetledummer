@@ -142,9 +142,9 @@ const SCROLL_OFFSET = 55;
       let tweets = $('.tweetledum-tweet');
       let totalTweets = tweets.length;
       let existing = tweets.not('.tweetledum-new');
-      $('.tweetledum-tweet.tweetledum-new').click(function () {
+      $('.tweetledum-tweet.tweetledum-new .tweetledummer-post-wrapper').click(function () {
         $('.active').removeClass('active');
-        markActive($(this));
+        markActive($(this).parent());
       }).each(function () {
         // Process videos.
         $(this).find('video.video-new').each(function () {
@@ -159,8 +159,7 @@ const SCROLL_OFFSET = 55;
           });
           $(video).removeClass('video-new');
         });
-      })
-          .removeClass('tweetledum-new');
+      }).parent().removeClass('tweetledum-new');
 
       if (totalTweets > numToKeep) {
         let n = 0;
